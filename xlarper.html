@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<title>XLARPER — Free Simulator</title>
+<style>
+:root{--bg:#08090d;--panel:#11131a;--panel2:#191c25;--line:#292d38;--red:#ed3348;--text:#f5f6fa;--muted:#9298a8;--blue:#3987ff;--green:#41d69a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#24121a 0%,var(--bg) 48%);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+header{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;background:#090a0eee;backdrop-filter:blur(14px);z-index:5}
+.brand{font-size:23px;font-weight:900;letter-spacing:1px}.brand span{color:var(--red)}.topright{display:flex;align-items:center;gap:12px}.balance{background:#171b26;border:1px solid #303748;padding:10px 14px;border-radius:12px;font-weight:800;color:#8dc5ff}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;background:var(--red);color:white;font-weight:750}button:hover{filter:brightness(1.12)}button.secondary{background:#242936;border:1px solid #353b4a}button.active{background:var(--red)}
+.layout{max-width:1200px;margin:28px auto;padding:0 20px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px}
+aside,.panel,.item{background:linear-gradient(145deg,#151821,#101219);border:1px solid var(--line);border-radius:18px}
+aside{padding:15px;height:max-content;position:sticky;top:88px}aside h3{font-size:11px;color:var(--muted);letter-spacing:1.5px;padding:8px 10px}
+.nav{display:flex;align-items:center;gap:10px;width:100%;background:transparent;color:#c6cad5;text-align:left;margin:3px 0}.nav.active{background:#321820;color:white;border:1px solid #71303d}
+main{min-width:0}.hero{padding:26px 4px 22px}.eyebrow{color:#ff7382;font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(30px,5vw,48px);margin:8px 0}.hero p{color:var(--muted);margin:0}
+.panel{padding:20px;margin-bottom:18px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.panel h2{font-size:19px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.item{padding:12px;min-width:0}.item .art{height:110px;border-radius:12px;background:linear-gradient(145deg,#292e3e,#151821);display:grid;place-items:center;font-size:45px;margin-bottom:10px}.item strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item p{font-size:12px;color:var(--muted);margin:5px 0 10px}.item button{width:100%;padding:9px;font-size:12px}
+.avatar-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.8fr);gap:16px}.avatar-stage{min-height:330px;border-radius:15px;background:radial-gradient(ellipse at 50% 70%,#343b50,#171a24 65%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.avatar{position:relative;width:110px;height:220px;display:flex;align-items:center;flex-direction:column;filter:drop-shadow(0 12px 10px #0008)}
+.head{width:76px;height:76px;background:#e9b98e;border-radius:18px;position:relative;z-index:2;border:3px solid #d59d73}
+.face{position:absolute;top:28px;left:0;right:0;text-align:center;color:#34251f;font-size:19px;letter-spacing:5px}
+.hair{position:absolute;top:-8px;left:-3px;width:80px;height:31px;background:#39251f;border-radius:20px 20px 7px 7px;z-index:3}
+.hat{position:absolute;top:-22px;left:4px;width:68px;height:20px;border-radius:22px 22px 4px 4px;background:#e63d50;z-index:4}
+.torso{width:92px;height:78px;background:#3479df;border-radius:13px;margin-top:5px;border:3px solid #2457a5;z-index:1}
+.legs{display:flex;gap:7px}.leg{height:65px;width:40px;background:#30394c;border-radius:5px 5px 10px 10px;border:2px solid #222a38}
+.accessory{position:absolute;z-index:5;top:38px;right:-28px;font-size:35px}
+.controls{display:grid;gap:10px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;padding:11px;background:#0d0f15;color:white;border:1px solid #343a49;border-radius:10px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatch{width:30px;height:30px;border:2px solid #ffffff44;border-radius:50%;padding:0}
+.notice{border:1px solid #68404a;background:#26151b;color:#ffc4cb;padding:12px;border-radius:12px;font-size:12px;line-height:1.5}
+.hidden{display:none!important}
+@media(max-width:760px){.layout{grid-template-columns:1fr;margin-top:12px}aside{position:static;display:flex;overflow:auto;gap:5px;padding:8px}aside h3{display:none}.nav{white-space:nowrap;width:auto;margin:0;font-size:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.avatar-layout{grid-template-columns:1fr}.hero{padding-top:15px}}
+</style>
+</head>
+<body>
+<header><div class="brand">X<span>LARPER</span></div><div class="topright"><div class="balance">◆ <span id="balance">1,000</span> X-BUX</div></div></header>
+<div class="layout">
+<aside>
+<h3>WORKSPACE</h3>
+<button class="nav active" data-page="home">⌂ &nbsp; Dashboard</button>
+<button class="nav" data-page="avatar">♙ &nbsp; Avatar editor</button>
+<button class="nav" data-page="market">▦ &nbsp; Marketplace</button>
+<button class="nav" data-page="profile">☻ &nbsp; Profile editor</button>
+<button class="nav" data-page="settings">⚙ &nbsp; Settings</button>
+</aside>
+<main>
+<section id="home" class="page">
+<div class="hero"><div class="eyebrow">YOUR CREATOR WORKSPACE</div><h1>Welcome to XLARPER</h1><p>A free, customizable Roblox-style simulator playground.</p></div>
+<div class="notice">Demo mode: X-BUX, purchases, profiles and avatar changes are saved only in this browser. Nothing here changes a real Roblox account or gives real Robux.</div>
+<div class="panel" style="margin-top:18px"><div class="panelhead"><h2>Quick launch</h2><span class="muted small">Choose where to go</span></div><div class="grid">
+<div class="item"><div class="art">♙</div><strong>Avatar editor</strong><p>Change your look and accessories.</p><button onclick="showPage('avatar')">Customize</button></div>
+<div class="item"><div class="art">▦</div><strong>Marketplace</strong><p>Browse demo items and equip them.</p><button onclick="showPage('market')">Browse items</button></div>
+<div class="item"><div class="art">☻</div><strong>Profile editor</strong><p>Set your display name and bio.</p><button onclick="showPage('profile')">Edit profile</button></div>
+</div></div>
+<div class="panel"><h2 style="margin-bottom:8px">Your simulator</h2><p class="muted small">A safe local playground with pretend currency and original demo items.</p><button class="secondary" onclick="showPage('avatar')">Open simulator →</button></div>
+</section>
+<section id="avatar" class="page hidden">
+<div class="hero"><div class="eyebrow">CHARACTER STUDIO</div><h1>Avatar editor</h1><p>Preview your character and customize its colors.</p></div>
+<div class="panel avatar-layout"><div><div class="avatar-stage"><div class="avatar"><div class="head"><div class="hair" id="hair"></div><div class="hat hidden" id="hat"></div><div class="face">• •<br>⌣</div></div><div class="torso" id="shirt"></div><div class="legs"><div class="leg" id="pants1"></div><div class="leg" id="pants2"></div></div><div class="accessory" id="accessory"></div></div></div><p class="muted small" style="text-align:center">Live character preview</p></div>
+<div class="controls">
+<div class="field"><label>Display name</label><input id="avatarName" value="Player" maxlength="20" oninput="saveAll()"></div>
+<div class="field"><label>Shirt color</label><div class="swatches" id="shirtColors"></div></div>
+<div class="field"><label>Pants color</label><div class="swatches" id="pantsColors"></div></div>
+<div class="field"><label>Hair color</label><div class="swatches" id="hairColors"></div></div>
+<div class="field"><label>Accessory</label><select id="avatarAccessory" onchange="updateAvatar();saveAll()"><option value="">None</option><option>😎</option><option>👑</option><option>🎧</option><option>🐱</option><option>✨</option></select></div>
+<button onclick="saveAll()">Save avatar</button>
+</div></div>
+</section>
+<section id="market" class="page hidden">
+<div class="hero"><div class="eyebrow">ITEM SHOP</div><h1>Marketplace</h1><p>Demo accessories you can purchase with X-BUX.</p></div>
+<div class="panel"><div class="panelhead"><h2>Featured items</h2><input id="search" placeholder="Search items..." style="max-width:190px;background:#0d0f15;color:white;border:1px solid #343a49;border-radius:9px;padding:9px" oninput="renderItems()"></div><div class="grid" id="items"></div></div>
+</section>
+<section id="profile" class="page hidden">
+<div class="hero"><div class="eyebrow">YOUR IDENTITY</div><h1>Profile editor</h1><p>Make your own demo creator profile.</p></div>
+<div class="panel controls"><div class="field"><label>Username</label><input id="username" maxlength="20" value="PlayerOne"></div><div class="field"><label>Display name</label><input id="displayName" maxlength="24" value="Player"></div><div class="field"><label>Bio</label><input id="bio" maxlength="100" placeholder="Write something about yourself"></div><button onclick="saveProfile()">Save profile</button><div id="profilePreview" class="notice">PlayerOne · Player<br>Your bio will appear here.</div></div>
+</section>
+<section id="settings" class="page hidden">
+<div class="hero"><div class="eyebrow">PREFERENCES</div><h1>Settings</h1><p>Manage your local simulator data.</p></div>
+<div class="panel"><h2>Simulator data</h2><p class="muted small">Resetting clears your saved avatar, profile, purchases and X-BUX balance in this browser.</p><button class="secondary" onclick="resetDemo()">Reset demo data</button></div>
+<div class="notice">XLARPER is an independent fan-made demo concept. It is not affiliated with Roblox. No real accounts, Robux, trades or purchases are connected.</div>
+</section>
+</main>
+</div>
+<script>
+const defaultState={balance:1000,shirt:"#3479df",pants:"#30394c",hair:"#39251f",accessory:"",avatarName:"Player",username:"PlayerOne",displayName:"Player",bio:"",owned:[]};
+let state={...defaultState};
+try{const saved=JSON.parse(localStorage.getItem("xlarper-demo"));if(saved)state={...state,...saved}}catch(e){}
+const catalog=[
+{name:"Crown",icon:"👑",price:180,desc:"A shiny creator crown."},
+{name:"Cool Shades",icon:"😎",price:90,desc:"Classic pixel-style shades."},
+{name:"Headphones",icon:"🎧",price:140,desc:"Listen in style."},
+{name:"Lucky Cat",icon:"🐱",price:220,desc:"A tiny shoulder buddy."},
+{name:"Sparkle Effect",icon:"✨",price:110,desc:"A little extra shine."},
+{name:"Star Cap",icon:"🧢",price:160,desc:"A simple streetwear cap."}
+];
+function saveAll(){state.avatarName=document.getElementById("avatarName").value;state.accessory=document.getElementById("avatarAccessory").value;localStorage.setItem("xlarper-demo",JSON.stringify(state));updateAvatar()}
+function updateBalance(){document.getElementById("balance").textContent=state.balance.toLocaleString()}
+function updateAvatar(){document.getElementById("shirt").style.background=state.shirt;document.getElementById("pants1").style.background=state.pants;document.getElementById("pants2").style.background=state.pants;document.getElementById("hair").style.background=state.hair;document.getElementById("accessory").textContent=state.accessory;document.getElementById("avatarName").value=state.avatarName||"Player";document.getElementById("avatarAccessory").value=state.accessory||"";updateBalance()}
+function makeSwatches(id,key,colors){const root=document.getElementById(id);root.innerHTML="";colors.forEach(color=>{const b=document.createElement("button");b.className="swatch";b.style.background=color;b.title=color;b.onclick=()=>{state[key]=color;updateAvatar();saveAll()};root.appendChild(b)})}
+function renderItems(){const q=(document.getElementById("search")?.value||"").toLowerCase();const root=document.getElementById("items");root.innerHTML="";catalog.filter(x=>x.name.toLowerCase().includes(q)).forEach(item=>{const owned=state.owned.includes(item.name);const card=document.createElement("div");card.className="item";card.innerHTML=`<div class="art">${item.icon}</div><strong>${item.name}</strong><p>${item.desc}</p><button ${owned?'class="secondary"':''}>${owned?"Owned":`◆ ${item.price} X-BUX`}</button>`;card.querySelector("button").onclick=()=>buyItem(item);root.appendChild(card)})}
+function buyItem(item){if(state.owned.includes(item.name)){state.accessory=item.icon;document.getElementById("avatarAccessory").value=item.icon;updateAvatar();saveAll();alert(item.name+" equipped!");return}if(state.balance<item.price){alert("Not enough X-BUX in this demo balance.");return}state.balance-=item.price;state.owned.push(item.name);state.accessory=item.icon;updateBalance();updateAvatar();saveAll();renderItems();alert("Demo purchase complete. "+item.name+" is now yours!")}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hidden",p.id!==id));document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="market")renderItems();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function saveProfile(){state.username=document.getElementById("username").value;state.displayName=document.getElementById("displayName").value;state.bio=document.getElementById("bio").value;localStorage.setItem("xlarper-demo",JSON.stringify(state));document.getElementById("profilePreview").innerHTML=`${escapeText(state.username)} · ${escapeText(state.displayName)}<br>${escapeText(state.bio)}`;alert("Profile saved in this browser!")}
+function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function resetDemo(){if(confirm("Reset all XLARPER demo data?")){state={...defaultState,owned:[]};localStorage.removeItem("xlarper-demo");location.reload()}}
+makeSwatches("shirtColors","shirt",["#3479df","#d94353","#38a878","#8a5bd6","#e0a83d","#eeeeee","#20232b"]);
+makeSwatches("pantsColors","pants",["#30394c","#17191f","#5b4034","#315c50","#777b86"]);
+makeSwatches("hairColors","hair",["#39251f","#111111","#c38b35","#d6d6d6","#b34c65","#6a4ba8"]);
+document.getElementById("avatarName").value=state.avatarName;document.getElementById("username").value=state.username;document.getElementById("displayName").value=state.displayName;document.getElementById("bio").value=state.bio;
+updateAvatar();updateBalance();document.getElementById("profilePreview").innerHTML=`${escapeText(state.username)} · ${escapeText(state.displayName)}<br>${escapeText(state.bio)}`;renderItems();
+</script>
+</body>
+</html>
